@@ -1,0 +1,58 @@
+{
+    "name": "gliggo-pdf-extractor",
+    "productName": "Gliggo",
+    "version": "1.0.0",
+    "description": "PDF table snipping tool with OCR and Excel export",
+    "main": "main.js",
+    "scripts": {
+        "start": "electron .",
+        "package": "electron-packager . DataSnipper --platform=win32 --arch=x64 --out=dist --overwrite",
+        "build": "electron-builder --win"
+    },
+    "build": {
+        "appId": "com.gliggo.pdf-extractor",
+        "productName": "Gliggo PDF Extractor",
+        "directories": {
+            "output": "dist-fixed"
+        },
+        "files": [
+            "**/*",
+            "!dist/**/*",
+            "!dist-fixed/**/*",
+            "!node_modules/**/*"
+        ],
+        "extraResources": [
+            {
+                "from": "server_dist/gliggo_server.exe",
+                "to": "gliggo_server.exe"
+            },
+            {
+                "from": "column_presets.json",
+                "to": "column_presets.json"
+            }
+        ],
+        "win": {
+            "target": "nsis",
+            "forceCodeSigning": false
+        }
+    },
+    "author": "",
+    "license": "ISC",
+    "devDependencies": {
+        "electron": "^29.4.6",
+        "electron-builder": "^26.0.12",
+        "electron-packager": "^17.1.2"
+    },
+    "dependencies": {
+        "pdfjs-dist": "^3.11.174",
+        "tesseract.js": "^2.1.5",
+        "xlsx": "^0.18.5"
+    },
+    "keywords": [
+        "electron",
+        "ocr",
+        "pdf",
+        "excel",
+        "tesseract"
+    ]
+}

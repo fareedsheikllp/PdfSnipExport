@@ -1,0 +1,49 @@
+{
+  "_meta": {
+    "description": "Clean Scotia Bank Statement Column Presets",
+    "format": "Normalized boundaries (0.0 to 1.0)",
+    "last_updated": "2025-01-09",
+    "note": "Perfect boundaries discovered through manual testing"
+  },
+  
+  "Scotia-Perfect-Working": [0, 0.08, 0.50, 0.70, 0.85, 1.0],
+  
+  "Scotia-Bank-Statement": [0, 0.12, 0.446, 0.651, 0.867, 1],
+  "Scotia-Bank-Statement-Wide": [0, 0.10, 0.75, 0.85, 0.92, 1.0],
+  "Scotia-Bank-Statement-Narrow": [0, 0.15, 0.65, 0.78, 0.88, 1.0],
+  "Scotia-CC": [0, 0.15, 0.78, 0.88, 1.0],
+  
+"td-bank-statement": [0, 0.33, 0.52, 0.70, 0.82, 1.0],
+  "TD-Credit-Statement": [0, 0.157, 0.226, 0.467, 0.576, 1],
+  
+  "RBC-Chequing-Statement": [0, 0.08, 0.52, 0.70, 0.86, 1.0],
+  "RBC-Credit-Statement": [0, 0.090, 0.500, 0.670, 0.820, 1],
+  
+  "BMO-Bank-Statement": [0, 0.08, 0.48, 0.68, 0.83, 1.0],
+  "BMO-Bank-Statement-Wide": [0, 0.08, 0.60, 0.75, 0.88, 1.0],
+  "BMO-Bank-Statement-Narrow": [0, 0.12, 0.50, 0.70, 0.85, 1.0],
+  "BMO-Credit-Statement": [0, 0.090, 0.500, 0.670, 0.820, 1],
+  
+  "CIBC-Bank-Statement": [0, 0.090, 0.500, 0.670, 0.820, 1],
+  "CIBC-Credit-Statement": [0, 0.090, 0.500, 0.670, 0.820, 1],
+  
+  "National-Bank-Statement": [0, 0.06, 0.12, 0.65, 0.75, 0.85, 1.0],  
+  "Amex-Statement": [0, 0.090, 0.500, 0.670, 0.820, 1],
+  
+  "PC-Optimum-Statement": [0, 0.090, 0.500, 0.670, 0.820, 1],
+  
+  "_column_descriptions": {
+    "Scotia-Perfect-Working": {
+      "columns": ["Date", "Description", "Withdrawals", "Deposits", "Balance"],
+      "tested": true,
+      "works_with_multiline": true,
+      "note": "Perfect for Scotia statements with multi-line descriptions"
+    },
+    "Scotia-CC": {
+      "columns": ["Date", "Transaction Description (includes card#)", "Debits", "Credits"],
+      "layout": "4-column Scotia Credit Card statement",
+      "tested": true,
+      "notes": "Description column captures both merchant name and card number as multi-line content"
+    }
+  }
+}

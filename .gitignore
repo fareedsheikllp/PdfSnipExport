@@ -1,0 +1,87 @@
+# Electron Distribution Files - DON'T UPLOAD THESE!
+**/dist/
+**/dist-fixed/
+**/win-unpacked/
+**/linux-unpacked/
+**/mac/
+**/*-Distribution/
+**/*-Portable/
+*.exe
+*.dmg
+*.AppImage
+*.deb
+*.rpm
+
+# Dependencies
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Environment variables
+.env
+.env.local
+.env.production
+
+# Build outputs
+build/
+out/
+release/
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+debug.log
+
+# Runtime data
+pids
+*.pid
+*.seed
+*.pid.lock
+
+# Coverage directory
+coverage/
+
+# Temporary folders
+tmp/
+temp/
+
+# Optional npm cache directory
+.npm
+
+# Optional REPL history
+.node_repl_history
+
+# Output of 'npm pack'
+*.tgz
+
+# Yarn Integrity file
+.yarn-integrity
+
+# Electron-builder output
+/dist_electron/
+
+# Additional build artifacts
+*.zip
+*.dll
+*.dat
+app.asar
+*.bin
+server_dist/
+gliggo-final/
+*.spec

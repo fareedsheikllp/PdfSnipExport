@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>PDF Table Extractor Pro</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.10.377/pdf.min.js"></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+  <!-- Professional User Guide Modal -->
+  <div id="user-guide-modal" class="guide-modal">
+    <div class="guide-content">
+      <div class="guide-header">
+        <div class="guide-title">
+          <h2>Getting Started with Gliggo</h2>
+          <p>Complete guide to extracting table data from PDF documents</p>
+        </div>
+        <button id="close-guide" class="close-guide">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      
+      <div class="guide-sidebar">
+        <nav class="guide-nav">
+          <a href="#" class="nav-item active" data-step="1">
+            <span class="nav-number">01</span>
+            <span class="nav-text">Document Upload</span>
+          </a>
+          <a href="#" class="nav-item" data-step="2">
+            <span class="nav-number">02</span>
+            <span class="nav-text">Extraction Method</span>
+          </a>
+          <a href="#" class="nav-item" data-step="3">
+            <span class="nav-number">03</span>
+            <span class="nav-text">Statement Configuration</span>
+          </a>
+          <a href="#" class="nav-item" data-step="4">
+            <span class="nav-number">04</span>
+            <span class="nav-text">Area Selection</span>
+          </a>
+          <a href="#" class="nav-item" data-step="5">
+            <span class="nav-number">05</span>
+            <span class="nav-text">Data Processing</span>
+          </a>
+          <a href="#" class="nav-item" data-step="6">
+            <span class="nav-number">06</span>
+            <span class="nav-text">Export Results</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="guide-main">
+        <div class="guide-step active" data-step="1">
+          <div class="step-header">
+            <h3>Document Upload</h3>
+            <span class="step-badge">Step 1 of 6</span>
+          </div>
+          <div class="step-content">
+            <p>Upload your PDF documents containing tabular data such as bank statements, financial reports, or invoices.</p>
+            <ul class="feature-list">
+              <li>Support for multiple PDF files</li>
+              <li>Drag and drop functionality</li>
+              <li>File reordering capabilities</li>
+              <li>Batch processing support</li>
+            </ul>
+            <div class="step-note">
+              <strong>Supported formats:</strong> Bank statements, credit card statements, financial reports, invoices
+            </div>
+          </div>
+        </div>
+
+        <div class="guide-step" data-step="2">
+          <div class="step-header">
+            <h3>Extraction Method Selection</h3>
+            <span class="step-badge">Step 2 of 6</span>
+          </div>
+          <div class="step-content">
+            <p>Choose the appropriate extraction method based on your document structure and requirements.</p>
+            <div class="method-comparison">
+              <div class="method-option">
+                <h4>Auto-Detect</h4>
+                <p>Automated boundary detection for standard formatted documents with consistent layouts.</p>
+              </div>
+              <div class="method-option">
+                <h4>Manual Control</h4>
+                <p>Precise manual boundary definition for complex layouts requiring custom column configuration.</p>
+              </div>
+            </div>
+            <div class="step-note">
+              <strong>Recommendation:</strong> Start with Auto-Detect for standard documents, use Manual Control for complex layouts
+            </div>
+          </div>
+        </div>
+
+        <div class="guide-step" data-step="3">
+          <div class="step-header">
+            <h3>Statement Type Configuration</h3>
+            <span class="step-badge">Step 3 of 6</span>
+          </div>
+          <div class="step-content">
+            <p>Select your financial institution or document type to apply optimized extraction parameters.</p>
+            <div class="supported-banks">
+              <div class="bank-group">
+                <h4>Major Canadian Banks</h4>
+                <p>Scotia Bank, TD Bank, RBC, BMO, CIBC</p>
+              </div>
+              <div class="bank-group">
+                <h4>Credit Card Providers</h4>
+                <p>American Express, PC Optimum, Bank Credit Cards</p>
+              </div>
+            </div>
+            <div class="step-note">
+              <strong>Custom layouts:</strong> Manual boundary configuration available for unsupported formats
+            </div>
+          </div>
+        </div>
+
+        <div class="guide-step" data-step="4">
+          <div class="step-header">
+            <h3>Table Area Selection</h3>
+            <span class="step-badge">Step 4 of 6</span>
+          </div>
+          <div class="step-content">
+            <p>Navigate through document pages and define the precise area containing your target table data.</p>
+            <ul class="feature-list">
+              <li>Interactive page navigation</li>
+              <li>Precision selection tools</li>
+              <li>Visual boundary indicators</li>
+              <li>Multiple area selection support</li>
+            </ul>
+            <div class="step-note">
+              <strong>Best practice:</strong> Include column headers and ensure complete data coverage in your selection
+            </div>
+          </div>
+        </div>
+
+        <div class="guide-step" data-step="5">
+          <div class="step-header">
+            <h3>Data Processing & Editing</h3>
+            <span class="step-badge">Step 5 of 6</span>
+          </div>
+          <div class="step-content">
+            <p>Process the selected area and review extracted data in the interactive table editor.</p>
+            <div class="editing-features">
+              <div class="feature-item">
+                <h4>Real-time Editing</h4>
+                <p>Click any cell to modify content with automatic save functionality</p>
+              </div>
+              <div class="feature-item">
+                <h4>Navigation Controls</h4>
+                <p>Use Tab and Enter keys for efficient cell-to-cell navigation</p>
+              </div>
+            </div>
+            <div class="step-note">
+              <strong>Data integrity:</strong> All modifications are automatically preserved and included in export
+            </div>
+          </div>
+        </div>
+
+        <div class="guide-step" data-step="6">
+          <div class="step-header">
+            <h3>Export & Integration</h3>
+            <span class="step-badge">Step 6 of 6</span>
+          </div>
+          <div class="step-content">
+            <p>Export your processed data in CSV format for integration with spreadsheet applications and financial software.</p>
+            <ul class="feature-list">
+              <li>CSV format compatibility</li>
+              <li>Excel and Google Sheets support</li>
+              <li>UTF-8 encoding for international characters</li>
+              <li>Preserved formatting and edits</li>
+            </ul>
+            <div class="step-note">
+              <strong>Integration ready:</strong> Exported files are compatible with all major spreadsheet and accounting software
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="guide-footer">
+        <button id="guide-skip" class="btn-text">Skip Tutorial</button>
+        <div class="guide-actions">
+          <button id="guide-prev" class="btn btn-outline">Previous</button>
+          <button id="guide-next" class="btn btn-primary">Continue</button>
+          <button id="guide-complete" class="btn btn-primary" style="display:none;">Get Started</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- PROFESSIONAL HEADER STRUCTURE -->
+  <div class="header">
+    <div class="navbar">
+      <!-- LEFT SIDE: BRAND -->
+      <div class="brand-container">
+        <div class="brand">
+          <img src="logo.svg" alt="Gliggo" class="logo-icon">
+          <h1 class="brand-text"></h1>
+        </div>
+      </div>
+      
+      <!-- RIGHT SIDE: HELP BUTTON -->
+      <button class="help-button" id="help-btn">
+        <i class="fas fa-question-circle"></i>
+        User Guide
+      </button>
+    </div>
+  </div>
+
+  <div class="container">
+
+
+    <!-- Upload Section -->
+    <section class="section">
+      <div class="section-header">
+        <h3><i class="fas fa-upload"></i> Upload Documents</h3>
+      </div>
+      <div class="upload-area">
+        <input type="file" id="file-input" accept=".pdf" multiple hidden>
+        <div class="upload-box" onclick="document.getElementById('file-input').click()">
+          <i class="fas fa-cloud-upload-alt"></i>
+          <p>Click here to upload files</p>
+          <span class="upload-hint">Attach multiple files and reorder as you wish</span>
+        </div>
+        <div class="file-controls">
+          <button id="remove-pdf-btn" class="btn btn-danger">
+            <i class="fas fa-trash"></i> Remove All
+          </button>
+        </div>
+      </div>
+      <ul id="file-list" class="file-list"></ul>
+    </section>
+
+    <!-- Extraction Method Selection -->
+    <section class="section">
+      <div class="section-header">
+        <h3><i class="fas fa-cogs"></i> Extraction Method</h3>
+      </div>
+      <div class="method-selector">
+        <label class="method-option">
+          <input type="radio" name="extraction-method" value="simple" checked>
+          <div class="method-card">
+            <i class="fas fa-magic"></i>
+            <h4>Smart Auto-Extract</h4>
+            <p>Perfect for clean, well-formatted tables. Fast and automatic.</p>
+          </div>
+        </label>
+        <label class="method-option">
+          <input type="radio" name="extraction-method" value="grid">
+          <div class="method-card">
+            <i class="fas fa-th"></i>
+            <h4>Precision Grid Mode</h4>
+            <p>Manual grid adjustment for complex layouts and precise control.</p>
+          </div>
+        </label>
+      </div>
+    </section>
+
+    <!-- Statement Type Selector -->
+    <!-- Statement Type Selector -->
+    <section class="section">
+      <div class="section-header">
+        <h3><i class="fas fa-credit-card"></i> Statement Type</h3>
+      </div>
+      <div class="layout-selector" style="margin-bottom:16px;">
+        <label for="layout-select" style="margin-right:8px; font-weight:600; color:#2cac68;">
+          Statement Type:
+        </label>
+        <select id="layout-select" style="padding:4px 8px; border:1px solid #2cac68; border-radius:4px;">
+  <option value="">— select type —</option>
+  <option value="Amex-Statement">Amex Statement</option>
+  <option value="td-bank-statement">TD Bank Statement</option>
+  <option value="TD-Credit-Statement">TD Credit Statement</option>
+  <option value="RBC-Chequing-Statement">RBC Chequing Statement</option>
+  <option value="RBC-Credit-Statement">RBC Credit Statement</option>
+  <option value="CIBC-Bank-Statement">CIBC Bank Statement</option>
+  <option value="CIBC-Credit-Statement">CIBC Credit Statement</option>
+  <option value="bmo_bank_statement">BMO Bank Statement</option>
+  <option value="BMO-Credit-Statement">BMO Credit Statement</option>
+  <option value="National-Bank-Statement">National Bank Statement</option>
+  <option value="PC-Optimum-Statement">PC Optimum Statement</option>
+  <option value="Scotia-Bank-Statement">Scotia Bank Statement</option>
+  <option value="Scotia-CC">Scotia Credit-Card</option>
+</select>
+      </div>
+    </section>
+
+    <!-- Header Definition (Grid Mode Only) -->
+    <section class="section" id="header-section" style="display: none;">
+      <div class="section-header">
+        <h3><i class="fas fa-columns"></i> Define Column Headers</h3>
+      </div>
+      <div class="header-inputs" id="header-inputs">
+        <input type="text" class="header-input" placeholder="Column 1" value="Transaction Date">
+        <input type="text" class="header-input" placeholder="Column 2" value="Posting Date">
+        <input type="text" class="header-input" placeholder="Column 3" value="Activity Description">
+        <input type="text" class="header-input" placeholder="Column 4" value="Amount($)">
+      </div>
+      <div class="header-controls">
+        <button onclick="addHeaderColumn()" class="btn btn-primary btn-sm">
+          <i class="fas fa-plus"></i> Add Column
+        </button>
+        <button onclick="removeHeaderColumn()" class="btn btn-secondary btn-sm">
+          <i class="fas fa-minus"></i> Remove Column
+        </button>
+      </div>
+      <div class="header-preview">
+        <strong>Preview:</strong>
+        <span id="header-preview-text">Transaction Date, Posting Date, Activity Description, Amount($)</span>
+      </div>
+    </section>
+
+    <!-- PDF Viewer & Selection -->
+    <section class="section">
+      <div class="section-header">
+        <h3><i class="fas fa-search"></i> Select Table Area</h3>
+        <div class="viewer-controls">
+          <button id="prev-page-btn" class="btn btn-secondary btn-sm">
+            <i class="fas fa-chevron-left"></i> Previous
+          </button>
+          <span id="page-info" class="page-info"></span>
+          <button id="next-page-btn" class="btn btn-secondary btn-sm">
+            Next <i class="fas fa-chevron-right"></i>
+          </button>
+          <button id="clear-snip-btn" class="btn btn-warning btn-sm">
+            <i class="fas fa-eraser"></i> Clear Selection
+          </button>
+        </div>
+      </div>
+      <div class="pdf-viewer">
+        <div class="canvas-wrapper">
+          <canvas id="pdf-canvas"></canvas>
+          <div id="snip-box">
+            <div class="resize-handle nw"></div>
+            <div class="resize-handle ne"></div>
+            <div class="resize-handle sw"></div>
+            <div class="resize-handle se"></div>
+            <div class="resize-handle n"></div>
+            <div class="resize-handle s"></div>
+            <div class="resize-handle e"></div>
+            <div class="resize-handle w"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Extraction -->
+    <section class="section">
+      <div class="section-header">
+        <h3><i class="fas fa-robot"></i> Extract Data</h3>
+      </div>
+      <div class="extract-controls">
+        <button id="snip-btn" class="btn btn-primary btn-lg">
+          <i class="fas fa-magic"></i> Extract Table Data
+        </button>
+        <button id="reset-table-btn" class="btn btn-warning">
+          <i class="fas fa-redo"></i> Reset All Data
+        </button>
+      </div>
+      
+      <!-- Enhanced Loading with Progress -->
+      <div id="loading-container" class="loading-container">
+        <div class="loading-spinner">
+          <div class="spinner"></div>
+        </div>
+        <div class="loading-text">
+          <span id="loading-message">Processing your document...</span>
+          <div class="progress-bar">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+          <span id="progress-text">0%</span>
+        </div>
+      </div>
+
+      <div id="boundaries-debug" class="debug" style="display: none;">
+        Boundaries: <code id="boundaries-value">[]</code>
+      </div>
+      <div id="extraction-info" class="info">
+        <i class="fas fa-info-circle"></i>
+        Total extracted rows: <span id="total-rows">0</span>
+      </div>
+    </section>
+
+    <!-- Results -->
+    <section class="section">
+      <div class="section-header">
+        <h3><i class="fas fa-table"></i> Extracted Data</h3>
+        <div class="result-controls">
+          <button id="download-btn" class="btn btn-success">
+            <i class="fas fa-download"></i> Download CSV
+          </button>
+        <button id="clear-btn" class="btn btn-secondary">
+          <i class="fas fa-times"></i> Clear Results
+        </button>
+        </div>
+      </div>
+      <!-- Editing Tips (shown when data is present) -->
+      <div class="editing-tips" style="
+        background:#f0fdf4; border:1px solid #2cac68; border-radius:6px; 
+        padding:12px; margin-bottom:16px; font-size:13px; display:none;
+      ">
+        <div style="font-weight:600; color:#238a53; margin-bottom:6px;">
+          ✨ Table Editing Tips:
+        </div>
+        <div style="color:#16a34a;">
+          📝 Click any cell to edit • ⏎ Enter = next row • ⭾ Tab = next cell • Changes auto-save
+        </div>
+      </div>
+      
+      <div class="table-container">
+        <table id="preview-table"></table>
+      </div>
+    </section>
+  </div>
+  <!-- ─── Context-menu for right-click insert/delete ─── -->
+  <ul id="table-context-menu" class="hidden absolute bg-white border shadow-lg z-50">
+    <li data-action="insert-row-above">Insert row above</li>
+    <li data-action="insert-row-below">Insert row below</li>
+    <li data-action="delete-row">Delete row</li>
+    <li class="border-t"></li>
+    <li data-action="insert-col-left">Insert column left</li>
+    <li data-action="insert-col-right">Insert column right</li>
+    <li data-action="delete-col">Delete column</li>
+  </ul>
+
+  <script src="script.js"></script>
+</body>
+<!-- User Guide Modal -->
+<!-- Professional User Guide Modal -->
+<div id="user-guide-modal" class="guide-modal">
+  <div class="guide-content">
+    <div class="guide-header">
+      <div class="guide-title">
+        <h2>Getting Started with Gliggo</h2>
+        <p>Complete guide to extracting table data from PDF documents</p>
+      </div>
+      <button id="close-guide" class="close-guide">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+    
+    <div class="guide-sidebar">
+      <nav class="guide-nav">
+        <a href="#" class="nav-item active" data-step="1">
+          <span class="nav-number">01</span>
+          <span class="nav-text">Document Upload</span>
+        </a>
+        <a href="#" class="nav-item" data-step="2">
+          <span class="nav-number">02</span>
+          <span class="nav-text">Extraction Method</span>
+        </a>
+        <a href="#" class="nav-item" data-step="3">
+          <span class="nav-number">03</span>
+          <span class="nav-text">Statement Configuration</span>
+        </a>
+        <a href="#" class="nav-item" data-step="4">
+          <span class="nav-number">04</span>
+          <span class="nav-text">Area Selection</span>
+        </a>
+        <a href="#" class="nav-item" data-step="5">
+          <span class="nav-number">05</span>
+          <span class="nav-text">Data Processing</span>
+        </a>
+        <a href="#" class="nav-item" data-step="6">
+          <span class="nav-number">06</span>
+          <span class="nav-text">Export Results</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="guide-main">
+      <div class="guide-step active" data-step="1">
+        <div class="step-header">
+          <h3>Document Upload</h3>
+          <span class="step-badge">Step 1 of 6</span>
+        </div>
+        <div class="step-content">
+          <p>Upload your PDF documents containing tabular data such as bank statements, financial reports, or invoices.</p>
+          <ul class="feature-list">
+            <li>Support for multiple PDF files</li>
+            <li>Drag and drop functionality</li>
+            <li>File reordering capabilities</li>
+            <li>Batch processing support</li>
+          </ul>
+          <div class="step-note">
+            <strong>Supported formats:</strong> Bank statements, credit card statements, financial reports, invoices
+          </div>
+        </div>
+      </div>
+
+      <div class="guide-step" data-step="2">
+        <div class="step-header">
+          <h3>Extraction Method Selection</h3>
+          <span class="step-badge">Step 2 of 6</span>
+        </div>
+        <div class="step-content">
+          <p>Choose the appropriate extraction method based on your document structure and requirements.</p>
+          <div class="method-comparison">
+            <div class="method-option">
+              <h4>Auto-Detect</h4>
+              <p>Automated boundary detection for standard formatted documents with consistent layouts.</p>
+            </div>
+            <div class="method-option">
+              <h4>Manual Control</h4>
+              <p>Precise manual boundary definition for complex layouts requiring custom column configuration.</p>
+            </div>
+          </div>
+          <div class="step-note">
+            <strong>Recommendation:</strong> Start with Auto-Detect for standard documents, use Manual Control for complex layouts
+          </div>
+        </div>
+      </div>
+
+      <div class="guide-step" data-step="3">
+        <div class="step-header">
+          <h3>Statement Type Configuration</h3>
+          <span class="step-badge">Step 3 of 6</span>
+        </div>
+        <div class="step-content">
+          <p>Select your financial institution or document type to apply optimized extraction parameters.</p>
+          <div class="supported-banks">
+            <div class="bank-group">
+              <h4>Major Canadian Banks</h4>
+              <p>Scotia Bank, TD Bank, RBC, BMO, CIBC</p>
+            </div>
+            <div class="bank-group">
+              <h4>Credit Card Providers</h4>
+              <p>American Express, PC Optimum, Bank Credit Cards</p>
+            </div>
+          </div>
+          <div class="step-note">
+            <strong>Custom layouts:</strong> Manual boundary configuration available for unsupported formats
+          </div>
+        </div>
+      </div>
+
+      <div class="guide-step" data-step="4">
+        <div class="step-header">
+          <h3>Table Area Selection</h3>
+          <span class="step-badge">Step 4 of 6</span>
+        </div>
+        <div class="step-content">
+          <p>Navigate through document pages and define the precise area containing your target table data.</p>
+          <ul class="feature-list">
+            <li>Interactive page navigation</li>
+            <li>Precision selection tools</li>
+            <li>Visual boundary indicators</li>
+            <li>Multiple area selection support</li>
+          </ul>
+          <div class="step-note">
+            <strong>Best practice:</strong> Include column headers and ensure complete data coverage in your selection
+          </div>
+        </div>
+      </div>
+
+      <div class="guide-step" data-step="5">
+        <div class="step-header">
+          <h3>Data Processing & Editing</h3>
+          <span class="step-badge">Step 5 of 6</span>
+        </div>
+        <div class="step-content">
+          <p>Process the selected area and review extracted data in the interactive table editor.</p>
+          <div class="editing-features">
+            <div class="feature-item">
+              <h4>Real-time Editing</h4>
+              <p>Click any cell to modify content with automatic save functionality</p>
+            </div>
+            <div class="feature-item">
+              <h4>Navigation Controls</h4>
+              <p>Use Tab and Enter keys for efficient cell-to-cell navigation</p>
+            </div>
+          </div>
+          <div class="step-note">
+            <strong>Data integrity:</strong> All modifications are automatically preserved and included in export
+          </div>
+        </div>
+      </div>
+
+      <div class="guide-step" data-step="6">
+        <div class="step-header">
+          <h3>Export & Integration</h3>
+          <span class="step-badge">Step 6 of 6</span>
+        </div>
+        <div class="step-content">
+          <p>Export your processed data in CSV format for integration with spreadsheet applications and financial software.</p>
+          <ul class="feature-list">
+            <li>CSV format compatibility</li>
+          </ul>
+          <div class="step-note">
+            <strong>Integration ready:</strong> Exported files are compatible with all major spreadsheet and accounting software
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="guide-footer">
+      <button id="guide-skip" class="btn-text">Skip Tutorial</button>
+      <div class="guide-actions">
+        <button id="guide-prev" class="btn btn-outline">Previous</button>
+        <button id="guide-next" class="btn btn-primary">Continue</button>
+        <button id="guide-complete" class="btn btn-primary" style="display:none;">Get Started</button>
+      </div>
+    </div>
+  </div>
+</div>
+</html>
